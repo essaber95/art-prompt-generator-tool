@@ -1,0 +1,155 @@
+//========================================================
+//  Curated Keyword Lists (Arrays)
+//  These lists provide high-quality input for AI image generators.
+//========================================================
+
+// 1. Core Themes (THEME)
+const themes = [
+    "Fire Dragon",
+    "Mermaid Warrior",
+    "Sci-Fi Cyborg",
+    "Ancient God",
+    "Desert Nomad",
+    "Floating City",
+    "Steampunk Airship",
+    "Magic Treehouse",
+    "Portrait of a Jester",
+    "Cosmic Entity",
+    "Medieval Castle",
+    "Deep Sea Creature",
+    "Giant Robot",
+    "Time Traveler",
+    "Cyberpunk Alley",
+    "Elven Archer",
+    "Haunted Mansion",
+    "Crystal Cave",
+    "Galactic Explorer",
+    "Mythical Phoenix"
+];
+
+// 2. Art Styles (STYLE)
+const styles = [
+    "Digital Painting",
+    "Oil Painting",
+    "Watercolor",
+    "Photorealistic",
+    "Anime",
+    "Low Poly",
+    "Art Nouveau",
+    "Steampunk",
+    "Retro-futurism",
+    "Concept Art",
+    "Pencil Sketch",
+    "Abstract",
+    "Hyperdetailed",
+    "Matte Painting",
+    "Isometric",
+    "Cinematic",
+    "Graffiti Art",
+    "Vector Art",
+    "Comic Book Style",
+    "Pixel Art"
+];
+
+// 3. Lighting & Quality Details (LIGHTING/QUALITY)
+const lightingDetails = [
+    "Cinematic Lighting",
+    "Volumetric Light",
+    "8K resolution",
+    "Ultra HD",
+    "Moody Lighting",
+    "Backlit",
+    "Rim Lighting",
+    "Wide-Angle Shot",
+    "Macro lens",
+    "Dynamic Pose",
+    "Trending on ArtStation",
+    "Masterpiece",
+    "Detailed Facial Features",
+    "Dramatic Shadow",
+    "Vivid Colors",
+    "Soft Light",
+    "Depth of Field",
+    "Unreal Engine 5",
+    "Studio Lighting",
+    "Golden Hour Lighting"
+];
+
+// 4. Color Palettes (COLOR PALETTE)
+const colorPalettes = [
+    "Vibrant Neon Colors",
+    "Muted Pastel Tones",
+    "Deep Contrast Black and White",
+    "Monochromatic Blue",
+    "Warm Autumnal Hues",
+    "Mint Navy Coral",
+    "Cyberpunk Red and Blue",
+    "Earthy Tones and Greens"
+];
+
+// 5. Challenges and Moods (CHALLENGES / MOOD)
+const challenges = [
+    "Add a hidden symbol",
+    "The mood is Playful",
+    "Only use Geometric Shapes",
+    "Incorporate Melting Clocks (Surrealism)",
+    "Set the scene during a Thunderstorm",
+    "Use a Broken Mirror Reflection",
+    "Show extreme weather conditions",
+    "Focus on the subject's emotive eyes"
+];
+
+//========================================================
+//  Prompt Generation Logic
+//========================================================
+
+// Utility function to get a random element from an array
+function getRandomElement(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// Function to populate the dropdowns when the page loads
+window.onload = function() {
+    const styleSelect = document.getElementById('artStyle');
+    const lightingSelect = document.getElementById('lighting');
+
+    // Add a default/random placeholder option
+    styleSelect.innerHTML = '<option value="">-- Choose a Style or Go Random --</option>';
+    lightingSelect.innerHTML = '<option value="">-- Choose Lighting or Go Random --</option>';
+
+    // Populate the dropdowns from the arrays
+    styles.forEach(style => {
+        styleSelect.innerHTML += `<option value="${style}">${style}</option>`;
+    });
+    
+    lightingDetails.forEach(detail => {
+        lightingSelect.innerHTML += `<option value="${detail}">${detail}</option>`;
+    });
+}
+
+// Core function to generate the final prompt
+function generatePrompt() {
+    const baseIdeaInput = document.getElementById('baseIdea');
+    const finalPromptOutput = document.getElementById('finalPrompt');
+
+    // 1. Get user's base idea, or pick a random theme if it's empty
+    const baseIdea = baseIdeaInput.value.trim();
+    let selectedTheme = baseIdea || getRandomElement(themes);
+
+    // 2. Get user's style selection, or pick a random one
+    let selectedStyle = document.getElementById('artStyle').value || getRandomElement(styles);
+    
+    // 3. Get user's lighting selection, or pick a random one
+    let selectedLighting = document.getElementById('lighting').value || getRandomElement(lightingDetails);
+    
+    // 4. Get random flair elements (Color and Challenge)
+    const randomColor = getRandomElement(colorPalettes);
+    const randomChallenge = getRandomElement(challenges);
+
+    // 5. Construct the final, professional prompt
+    // Structure: [Theme], [Style], [Lighting/Quality], [Color], [Challenge] + Midjourney parameters
+    let finalPrompt = `${selectedTheme}, ${selectedStyle}, ${selectedLighting}, ${randomColor}, ${randomChallenge} --ar 16:9 --style raw`;
+
+    // 6. Display the result in the textarea
+    finalPromptOutput.value = finalPrompt;
+}

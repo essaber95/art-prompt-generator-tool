@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Art Prompt Generator | Midjourney & DALL-E</title>
+    <style>
+        /* Simple CSS for styling */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f4f7f9; color: #333; margin: 20px; text-align: left; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        select, input[type="text"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #28a745; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 1.1em; width: 100%; margin-top: 20px; }
+        button:hover { background-color: #218838; }
+        .result-box { background-color: #e9ecef; border: 1px dashed #ccc; padding: 15px; border-radius: 4px; margin-top: 20px; min-height: 50px; }
+        textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: none; }
+        .affiliate-cta { background-color: #ffc107; padding: 15px; border-radius: 4px; text-align: center; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Free AI Art Prompt Generator</h1>
+    <p>Get professional, detailed prompts to create stunning images in Midjourney and DALL-E.</p>
+
+    <div class="form-group">
+        <label for="baseIdea">Your Base Idea (Optional)</label>
+        <input type="text" id="baseIdea" placeholder="e.g., A dragon, a futuristic city...">
+    </div>
+
+    <div class="form-group">
+        <label for="artStyle">Art Style</label>
+        <select id="artStyle"></select>
+    </div>
+
+    <div class="form-group">
+        <label for="lighting">Lighting & Quality</label>
+        <select id="lighting"></select>
+    </div>
+    
+    <button onclick="generatePrompt()">
+        ✨ Generate Professional Prompt
+    </button>
+
+    <div class="result-box">
+        <label for="finalPrompt">Your Final, Ready-to-Copy Prompt:</label>
+        <textarea id="finalPrompt" rows="4" readonly></textarea>
+    </div>
+
+    <div class="affiliate-cta">
+        <p>Love the prompt? Try it on Midjourney right now:</p>
+        <a id="midjourneyLink" href="[PASTE YOUR AFFILIATE LINK HERE]" target="_blank" style="color: #dc3545; text-decoration: none; font-size: 1.1em; display: block; margin-top: 5px;">**Click to Go to Midjourney (Save up to 20%)**</a>
+    </div>
+
+</div> <script src="app.js"></script> </body>
+</html>
